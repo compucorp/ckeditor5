@@ -1,5 +1,6 @@
 {
   "name": "civicrm/ckeditor5",
+  "type": "civicrm-ext",
   "description": "This presents CKEditor 5 as an option for the wysiwyg editor.",
   "license": "AGPL-3.0-only"
 }
