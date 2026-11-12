@@ -922,7 +922,24 @@
       const figures = Array.from(writer.createRangeIn(viewFragment).getItems()).filter(item => item.is('element', 'figure')
         && item.hasClass('image')
         && !Array.from(item.getChildren()).some(child => child.is('element', 'figcaption')));
-      figures.forEach(figure => writer.unwrapElement(figure));
+      figures.forEach(figure => {
+        const classNames = Array.from(figure.getClassNames());
+        const hasCustomClass = classNames.some(name => name !== 'image'
+          && name !== 'image_resized'
+          && !name.startsWith('image-style-'));
+        const hasCustomStyle = Array.from(figure.getStyleNames()).some(name => name !== 'width'
+          && !(name === 'height' && figure.getStyle(name) === 'auto'));
+        const hasCustomAttribute = Array.from(figure.getAttributes()).some(([name]) => !['class', 'style'].includes(name));
+        // A custom wrapper may carry layout or integration semantics that
+        // cannot safely be moved to the image. Only remove CKEditor wrappers.
+        if (hasCustomClass || hasCustomStyle || hasCustomAttribute) return;
+        // Keep an image style, such as image-style-side, on the <img>.
+        const styles = classNames.filter(name => name.startsWith('image-style-'));
+        const image = Array.from(writer.createRangeIn(figure).getItems()).find(item => item.is('element', 'img'));
+        if (!image) return;
+        if (styles.length) writer.addClass(styles, image);
+        writer.unwrapElement(figure);
+      });
       return toData(viewFragment);
     };
   }
