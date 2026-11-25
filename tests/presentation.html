@@ -151,6 +151,32 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   const centredMargins = getComputedStyle(centredFigure);
   check(getComputedStyle(plainFigure).marginLeft === '0px', 'unaligned table is shown at the left, where it is sent');
   check(parseFloat(centredMargins.marginLeft) > 0 && centredMargins.marginLeft === centredMargins.marginRight, 'centred table is still shown centred');
+  const alignTable = value => {
+    editor.setData('<table style="width:200px"><tbody><tr><td>Aligned</td></tr></tbody></table>');
+    const table = editor.model.document.getRoot().getChild(0);
+    editor.model.change(writer => writer.setSelection(writer.createPositionAt(table.getChild(0).getChild(0).getChild(0), 0)));
+    if (value) editor.execute('tableAlignment', {value});
+    return editor.getData();
+  };
+  const centred = alignTable('center');
+  const centredTable = parse(centred).querySelector('table');
+  check(centredTable.getAttribute('align') === 'center' && centredTable.style.marginLeft === 'auto'
+    && centredTable.style.marginRight === 'auto', 'table set to Centre is saved centred, with align for Outlook');
+  editor.setData(centred);
+  const centredAgain = editor.getData();
+  const reloadedTable = parse(centredAgain).querySelector('table');
+  check(reloadedTable.getAttribute('align') === 'center' && reloadedTable.style.marginLeft === 'auto'
+    && editor.commands.get('tableAlignment').value === 'center', 'centred table stays centred after a reload');
+  editor.setData(centredAgain);
+  check(editor.getData() === centredAgain, 'centred table saves the same from the second save on');
+  const unaligned = parse(alignTable(null)).querySelector('table');
+  check(!unaligned.hasAttribute('align') && !unaligned.style.marginLeft && !unaligned.style.cssFloat, 'table with no alignment is saved without one');
+  check(editor.commands.get('tableAlignment').value === undefined, 'table with no alignment is shown as aligned left');
+  const floated = parse(alignTable('right')).querySelector('table');
+  check(floated.style.cssFloat === 'right' && !floated.hasAttribute('align'), 'table aligned right with text wrapping is unchanged');
+  editor.setData('<table align="center" style="width:200px"><tbody><tr><td>Legacy</td></tr></tbody></table>');
+  const legacyCentred = parse(editor.getData()).querySelector('table');
+  check(legacyCentred.getAttribute('align') === 'center' && legacyCentred.style.marginLeft === 'auto', 'table stored with align="center" stays centred');
   editor.setData('<p><span style="font-family:CustomFont;font-size:19px;color:#123456">Custom typography</span></p>');
   check(editor.getData().includes('CustomFont') && editor.getData().includes('19px'), 'unlisted font and size preserved');
   check(!editor.getData().includes('@media'), 'styles do not leak into the next document');
