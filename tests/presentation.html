@@ -223,6 +223,48 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   editor.setData('<table align="center" style="width:200px"><tbody><tr><td>Legacy</td></tr></tbody></table>');
   const legacyCentred = parse(editor.getData()).querySelector('table');
   check(legacyCentred.getAttribute('align') === 'center' && legacyCentred.style.marginLeft === 'auto', 'table stored with align="center" stays centred');
+  const blockImages = '<p>Intro</p><figure class="image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Saved block" width="300" height="200"></figure>'
+    + '<table><tbody><tr><td><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Card" style="display:block" width="280" height="160"><p>Card text</p></td></tr></tbody></table>';
+  editor.setData(blockImages);
+  for (const stage of ['save', 'reload']) {
+    const doc = parse(editor.getData());
+    check(!doc.querySelector('figure.image'), stage + ': CiviMail block images saved without figure markup');
+    check(doc.querySelector('body > img[alt="Saved block"]').style.display === 'block'
+      && doc.querySelector('td > img[alt="Card"]').style.display === 'block', stage + ': CiviMail block images stay block images');
+    editor.setData(editor.getData());
+  }
+  editor.setData('<figure class="image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Captioned" width="300" height="200"><figcaption>Caption</figcaption></figure>');
+  check(parse(editor.getData()).querySelector('figure.image > figcaption'), 'CiviMail captioned image keeps its figure');
+  editor.setData('<figure class="image image-style-side"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Styled" width="300" height="200"></figure><p>Text</p>');
+  for (const stage of ['save', 'reload']) {
+    check(parse(editor.getData()).querySelector('img.image-style-side'), stage + ': CiviMail block image keeps its image style without figure markup');
+    editor.setData(editor.getData());
+  }
+  const customFigureCases = [
+    {
+      html: '<figure class="image campaign-image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Custom class" width="300" height="200"></figure>',
+      preserved: figure => figure.classList.contains('campaign-image'),
+      label: 'class'
+    },
+    {
+      html: '<figure class="image" style="margin-left:12px"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Custom style" width="300" height="200"></figure>',
+      preserved: figure => figure.style.marginLeft === '12px',
+      label: 'style'
+    },
+    {
+      html: '<figure id="campaign-hero" class="image" title="Campaign hero"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Custom attribute" width="300" height="200"></figure>',
+      preserved: figure => figure.id === 'campaign-hero' && figure.title === 'Campaign hero',
+      label: 'attribute'
+    }
+  ];
+  customFigureCases.forEach(testCase => {
+    editor.setData(testCase.html);
+    for (const stage of ['save', 'reload']) {
+      const customFigure = parse(editor.getData()).querySelector('figure.image');
+      check(customFigure && testCase.preserved(customFigure), `${stage}: CiviMail block image keeps a figure carrying a custom ${testCase.label}`);
+      editor.setData(editor.getData());
+    }
+  });
   editor.setData('<p><span style="font-family:CustomFont;font-size:19px;color:#123456">Custom typography</span></p>');
   check(editor.getData().includes('CustomFont') && editor.getData().includes('19px'), 'unlisted font and size preserved');
   check(!editor.getData().includes('@media'), 'styles do not leak into the next document');
