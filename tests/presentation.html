@@ -137,6 +137,22 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
     const floatedCell = parse(editor.getData()).querySelector('td.floated-image');
     check(!floatedCell.querySelector('span') && floatedCell.querySelector('img.image-style-align-right'), stage + ': image floated right alone in a cell stays aligned right');
   });
+  editor.setData(`<table role="presentation"><tbody><tr><td align="center">
+    <table class="nested-content" role="presentation"><tbody><tr><td class="body-copy" align="left"><p>Body copy</p></td></tr></tbody></table>
+    </td></tr></tbody></table>`);
+  check(parse(editor.getData()).querySelector('td.body-copy').style.textAlign === 'left', 'left-aligned cell inside a centred cell stays left');
+  editor.setData(editor.getData());
+  check(parse(editor.getData()).querySelector('td.body-copy').style.textAlign === 'left', 'left-aligned cell inside a centred cell stays left after reload');
+  editor.setData('<table><tbody><tr><td class="body-copy" align="left"><p>Body copy</p></td></tr></tbody></table>');
+  const leftAlignedCell = editor.model.document.getRoot().getChild(0).getChild(0).getChild(0);
+  editor.model.change(writer => writer.setSelection(writer.createPositionAt(leftAlignedCell.getChild(0), 0)));
+  editor.execute('tableCellHorizontalAlignment', {value: 'center'});
+  const centredCellHtml = editor.getData();
+  const centredCell = parse(centredCellHtml).querySelector('td.body-copy');
+  check(centredCell.style.textAlign === 'center' && !centredCell.classList.contains('civi-email-align-left'), 'cell changed from left to centre drops the left-alignment marker');
+  editor.setData(centredCellHtml);
+  const reloadedCentredCell = parse(editor.getData()).querySelector('td.body-copy');
+  check(reloadedCentredCell.style.textAlign === 'center' && !reloadedCentredCell.classList.contains('civi-email-align-left'), 'cell changed from left to centre stays centred after reload');
   editor.setData('<p>Image: </p>');
   const imageParagraph = Array.from(editor.model.createRangeIn(editor.model.document.getRoot()).getItems())
     .find(item => item.is('element', 'paragraph'));
