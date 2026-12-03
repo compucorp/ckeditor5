@@ -1693,7 +1693,7 @@
             }).done(data => {
               const uploaded = data && data.added && data.added[0];
               if (uploaded && uploaded.url) {
-                resolve({'default': uploaded.url});
+                resolve({'default': new URL(uploaded.url, window.location.href).href});
                 return;
               }
               reject(data && data.error ? String(data.error) : 'errUploadNoFiles');
