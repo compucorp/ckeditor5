@@ -736,6 +736,11 @@
           const viewTable = findViewElement(conversionApi.mapper.toViewElement(data.item), 'table');
           if (!viewTable) return;
           const writer = conversionApi.writer;
+          // Outlook ignores auto margins, so a centred table also gets the
+          // align attribute.
+          if (data.item.getAttribute('tableAlignment') === 'center') {
+            writer.setAttribute('align', 'center', viewTable);
+          }
           if (viewTable.hasClass('civi-email-align-center')) {
             writer.setStyle('margin-left', 'auto', viewTable);
             writer.setStyle('margin-right', 'auto', viewTable);
@@ -1221,7 +1226,12 @@
           borderColors: emailColorPalette,
           backgroundColors: emailColorPalette,
           colorPicker: { format: 'hex' },
-          alignment: {useInlineStyles: emailSafePreset}
+          alignment: {useInlineStyles: emailSafePreset},
+          // CKEditor treats Centre as the default alignment and saves nothing
+          // for it, so a table set to Centre was saved at the left. A table
+          // with no alignment is at the left in an email or a PDF, so make
+          // that the default and let Centre be saved.
+          defaultProperties: {alignment: 'blockLeft'}
         },
         tableCellProperties: {
           colorGridColumns: 5,
