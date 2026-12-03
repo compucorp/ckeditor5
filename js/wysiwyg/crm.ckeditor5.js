@@ -826,6 +826,19 @@
     return null;
   }
 
+  // CKEditor's percentage presets become thumbnail-sized when resizeUnit is
+  // pixels. Derive equivalent pixel choices from the configured email width.
+  function emailImageResizeOptions(maxWidth) {
+    const widths = [0.25, 0.5, 0.75].map(ratio => String(Math.max(1, Math.round(maxWidth * ratio))));
+    return [
+      {name: 'resizeImage:original', value: null, icon: 'original'},
+      {name: 'resizeImage:custom', value: 'custom', icon: 'custom'},
+      {name: `resizeImage:${widths[0]}`, value: widths[0], icon: 'small'},
+      {name: `resizeImage:${widths[1]}`, value: widths[1], icon: 'medium'},
+      {name: `resizeImage:${widths[2]}`, value: widths[2], icon: 'large'}
+    ];
+  }
+
   // Export CiviMail images with dimensions understood by email clients.
   function emailImageOutput(editor) {
     const configuredMaxWidth = Number(editor.config.get('civiEmailImageMaxWidth'));
@@ -1446,6 +1459,14 @@
     }
     if (CRM.ckeditor5.tokenPicker && typeof CRM.ckeditor5.tokenPicker.configureMention === 'function') {
       CRM.ckeditor5.tokenPicker.configureMention(editorConfig);
+    }
+    const emailImageMaxWidth = Number(editorConfig.civiEmailImageMaxWidth);
+    if ($.isPlainObject(editorConfig.image)
+      && editorConfig.image.resizeUnit === 'px'
+      && editorConfig.image.resizeOptions === undefined
+      && Number.isFinite(emailImageMaxWidth)
+      && emailImageMaxWidth > 0) {
+      editorConfig.image.resizeOptions = emailImageResizeOptions(emailImageMaxWidth);
     }
 
     // Markdown output is opt-in because it replaces CKEditor's HTML data

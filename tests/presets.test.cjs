@@ -182,6 +182,13 @@ test('unconfigured default and civimail presets share email-safe images while ot
     if (preset === 'default' || preset === 'civimail') {
       assert.deepEqual(presentation.image.insert, {type: 'inline'});
       assert.equal(presentation.image.resizeUnit, 'px');
+      assert.deepEqual(presentation.image.resizeOptions, [
+        {name: 'resizeImage:original', value: null, icon: 'original'},
+        {name: 'resizeImage:custom', value: 'custom', icon: 'custom'},
+        {name: 'resizeImage:150', value: '150', icon: 'small'},
+        {name: 'resizeImage:300', value: '300', icon: 'medium'},
+        {name: 'resizeImage:450', value: '450', icon: 'large'}
+      ]);
       assert.deepEqual(presentation.image.toolbar, ['imageResize', '|', 'imageTextAlternative']);
       assert.deepEqual(presentation.image.styles, ['inline']);
       assert.equal(presentation.civiEmailImageMaxWidth, 600);
@@ -193,6 +200,7 @@ test('unconfigured default and civimail presets share email-safe images while ot
       assert.equal(presentation.extraPlugins.length, 2);
       assert.equal(presentation.table.tableProperties.alignment.useInlineStyles, false);
       assert.ok(presentation.image.styles.includes('block'));
+      assert.equal(presentation.image.resizeOptions, undefined);
       presentation.table.tableProperties.alignment.useInlineStyles = true;
       delete presentation.image;
       delete presentation.civiEmailImageMaxWidth;
@@ -351,6 +359,41 @@ test('listeners receive the requested preset and have final precedence', () => {
   });
   assert.deepEqual(plain(create('civimail').config.toolbar.items), ['sourceEditing']);
   assert.ok(create('civievent').config.toolbar.items.includes('insertTable'));
+});
+
+test('email image resize choices follow the final configured width', () => {
+  const create = harness({
+    CKEditor5Presets: {
+      civimail: {civiEmailImageMaxWidth: 800}
+    }
+  });
+  assert.deepEqual(plain(create('civimail').config.image.resizeOptions), [
+    {name: 'resizeImage:original', value: null, icon: 'original'},
+    {name: 'resizeImage:custom', value: 'custom', icon: 'custom'},
+    {name: 'resizeImage:200', value: '200', icon: 'small'},
+    {name: 'resizeImage:400', value: '400', icon: 'medium'},
+    {name: 'resizeImage:600', value: '600', icon: 'large'}
+  ]);
+});
+
+test('email image resize choices respect final listener and explicit preset overrides', () => {
+  const customOptions = [{name: 'resizeImage:320', value: '320', icon: 'medium'}];
+  const create = harness({}, (config, context) => {
+    if (context.preset === 'civimail') config.civiEmailImageMaxWidth = 720;
+  });
+  assert.deepEqual(plain(create('civimail').config.image.resizeOptions), [
+    {name: 'resizeImage:original', value: null, icon: 'original'},
+    {name: 'resizeImage:custom', value: 'custom', icon: 'custom'},
+    {name: 'resizeImage:180', value: '180', icon: 'small'},
+    {name: 'resizeImage:360', value: '360', icon: 'medium'},
+    {name: 'resizeImage:540', value: '540', icon: 'large'}
+  ]);
+  const configured = harness({
+    CKEditor5Presets: {
+      default: {image: {resizeOptions: customOptions}}
+    }
+  });
+  assert.deepEqual(plain(configured('default').config.image.resizeOptions), customOptions);
 });
 
 test('field configurations do not mutate shared presets or palettes', () => {
