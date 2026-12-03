@@ -185,6 +185,13 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   check(parse(editor.getData()).querySelector('table').getAttribute('background') === backgroundUrl, 'legacy HTTP(S) table background preserved');
   editor.setData('<table background="javascript:bad()"><tr><td>Background</td></tr></table>');
   check(!parse(editor.getData()).querySelector('table').hasAttribute('background'), 'executable legacy background rejected');
+  editor.setData('<table><tbody><tr><td class="spacer" bgcolor="#123456"></td><td height="20">&nbsp;</td></tr></tbody></table>');
+  for (const stage of ['save', 'reload']) {
+    const cells = parse(editor.getData()).querySelectorAll('td');
+    check(cells[0].innerHTML === '' && cells[0].className === 'spacer', stage + ': empty cell saved empty');
+    check(cells[1].innerHTML === '&nbsp;', stage + ': cell holding &nbsp; keeps it');
+    editor.setData(editor.getData());
+  }
   ['center', 'left', 'right'].forEach(alignment => {
     const margins = {center: ['auto', 'auto'], left: ['0px', 'auto'], right: ['auto', '0px']}[alignment];
     editor.setData(`<table width="100%"><tr><td align="${alignment}"><table class="content" style="max-width:600px"><tr><td>Content</td></tr></table>`
