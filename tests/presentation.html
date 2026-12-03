@@ -146,6 +146,16 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   check(exportedImage.getAttribute('width') === '402', 'CiviMail image resize exports its display width');
   check(exportedImage.getAttribute('height') === '661', 'CiviMail image resize exports a proportional height');
   check(exportedImage.getAttribute('border') === '0', 'CiviMail image avoids legacy email borders');
+  editor.setData('<figure class="image image_resized" style="width:50%"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1808" height="2973"></figure>');
+  let percentImageHtml = editor.getData();
+  for (const stage of ['save', 'reload']) {
+    const percentImage = parse(percentImageHtml).querySelector('img');
+    check(percentImage.getAttribute('width') === '300', stage + ': legacy percentage image exports a share of the email width');
+    check(percentImage.getAttribute('height') === '493', stage + ': legacy percentage image exports a proportional height');
+    check(percentImage.style.width === '300px', stage + ': legacy percentage image exports a pixel width');
+    editor.setData(percentImageHtml);
+    percentImageHtml = editor.getData();
+  }
   editor.setData('<p>Front</p><div class="page-break" style="page-break-after:always;"><span style="display:none;">&nbsp;</span></div><p>Back</p>');
   const pageBreakHtml = editor.getData();
   const savedPageBreak = parse(pageBreakHtml).querySelector('div[style*="page-break-after"]');
