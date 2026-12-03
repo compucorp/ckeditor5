@@ -13,7 +13,8 @@
     "target": "es2023",
     "sourceMap": true,
     "allowJs": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "rootDir": "./src",
     "skipLibCheck": true
   },
   "include": [

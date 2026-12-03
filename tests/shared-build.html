@@ -39,7 +39,7 @@ crmMailing: {
 <script>
 (async function () {
   const check = (condition, message) => { if (!condition) throw new Error(message); };
-  check(window.CKEDITOR_VERSION === '49.0.1', 'Unexpected CKEditor runtime version');
+  check(window.CKEDITOR_VERSION === '49.2.0', 'Unexpected CKEditor runtime version');
   check(window.CKEDITOR && window.CKEDITOR.Plugin, 'Shared CKEditor runtime API is missing');
   check(typeof window.CKEDITOR.FullPage === 'function', 'FullPage is not exposed by the shared runtime');
   check(typeof window.CKEDITOR.ImageInsert === 'function', 'ImageInsert is not exposed by the shared runtime');
@@ -55,6 +55,8 @@ crmMailing: {
   const base64 = await ClassicEditor.create({
     ...CRM.wysiwyg.getConfig(base64Element, false), attachTo: base64Element
   });
+  check(base64.config.get('typing.transformations.remove').includes('emoticons'),
+    'CKEditor 49.2 emoticon transformations must remain disabled by default');
   for (const pluginName of [
     'AutoLink', 'Bookmark', 'Emoji', 'IndentBlock', 'Mention', 'ShowBlocks',
     'TableCaption', 'TextPartLanguage', 'TodoList', 'WordCount'
@@ -123,9 +125,9 @@ crmMailing: {
   }
   repository.destroyLoader(oversizedLoader);
   const elfinderElement = document.querySelector('#elfinder');
-  const elfinder = await ClassicEditor.create({
-    ...CRM.wysiwyg.getConfig(elfinderElement, true), attachTo: elfinderElement
-  });
+  const elfinderConfig = CRM.wysiwyg.getConfig(elfinderElement, true);
+  elfinderConfig.toolbar.items.push('civiFileManager');
+  const elfinder = await ClassicEditor.create({...elfinderConfig, attachTo: elfinderElement});
   check(!elfinder.plugins.has('Base64UploadAdapter'), 'Base64 must be disabled');
   check(elfinder.plugins.has('CiviFileManager'), 'File manager integration missing');
   check(elfinder.config.get('toolbar.items').includes('civiFileManager'), 'File manager button missing');

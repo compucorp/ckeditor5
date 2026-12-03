@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Dependencies and build
+
+- Update the bundled CKEditor runtime from 49.0.1 to 49.2.0.
+- Update webpack to 5.113.0, webpack-cli to 7.3.1, ts-loader to 9.6.2,
+  and TypeScript to 6.0.3.
+- Keep CKEditor 49.2's new automatic emoticon replacements disabled by
+  default so existing text and email content is not changed while typing.
+
 ## 1.9.2 - 2026-11-03
 
 ### Editor lifecycle

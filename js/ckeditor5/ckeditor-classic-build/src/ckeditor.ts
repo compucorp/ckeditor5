@@ -74,7 +74,8 @@ import {
 	Underline,
 	Undo,
 	WordCount,
-	type EditorConfig
+	type EditorConfig,
+	type TextTransformationConfig
 } from 'ckeditor5';
 
 import 'ckeditor5/ckeditor5.css';
@@ -176,7 +177,13 @@ class Editor extends ClassicEditor {
 
 	public static override defaultConfig: EditorConfig = {
 		licenseKey: 'GPL',
-		language: 'en'
+		language: 'en',
+		typing: {
+			// CKEditor supports remove without include, although its public type marks include as required.
+			transformations: {
+				remove: [ 'emoticons' ]
+			} as TextTransformationConfig
+		}
 	};
 }
 

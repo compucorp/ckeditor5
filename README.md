@@ -374,7 +374,7 @@ shared CKEditor version.
 ## A word about builds
 
 The extension ships one shared, self-hosted CKEditor 5 build under
-`js/ckeditor5/ckeditor-classic-build` (`ckeditor5` `49.0.1`). Generated
+`js/ckeditor5/ckeditor-classic-build` (`ckeditor5` `49.2.0`). Generated
 JavaScript and translations are tracked in this repository.
 
 The canonical editor identifier is `CKEditor5`. The historical
