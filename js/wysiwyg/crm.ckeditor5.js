@@ -468,8 +468,13 @@
       // Align every table directly in the cell, not only a table that is
       // alone there: a content table is often followed by a footer table. A
       // table with an align attribute of its own keeps that alignment.
-      const innerTables = Array.from(cell.children).filter(child => child.tagName === 'TABLE'
-        && !Array.from(child.classList).some(name => name.startsWith('civi-email-align-')));
+      const innerTables = Array.from(cell.children).filter(function(child) {
+        if (child.tagName !== 'TABLE' || child.hasAttribute('align')) return false;
+        if (Array.from(child.classList).some(name => name.startsWith('civi-email-align-'))) return false;
+        // Explicit margins or floats position the table independently of the
+        // cell. Keep them instead of replacing them with the cell alignment.
+        return !child.style.marginLeft && !child.style.marginRight && !child.style.cssFloat;
+      });
       if (innerTables.length) {
         let alignSource = cell;
         let cellAlign = '';

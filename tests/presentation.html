@@ -174,6 +174,15 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   check(ownAlignment.querySelector('table.own').style.marginLeft === '0px'
     && ownAlignment.querySelector('table.own').style.marginRight === 'auto', 'table with its own align keeps it in a centred cell');
   check(ownAlignment.querySelector('table.other').style.marginLeft === 'auto', 'its neighbour takes the cell centring');
+  editor.setData('<table width="100%"><tr><td align="center"><table class="own-css" style="margin-left:20px"><tr><td>Own CSS</td></tr></table>'
+    + '<table class="own-float" style="float:right"><tr><td>Own float</td></tr></table>'
+    + '<table class="other-css"><tr><td>Other</td></tr></table></td></tr></table>');
+  const ownCssAlignment = parse(editor.getData());
+  check(ownCssAlignment.querySelector('table.own-css').style.marginLeft === '20px'
+    && !ownCssAlignment.querySelector('table.own-css').classList.contains('civi-email-align-center'), 'table with its own margins keeps them in a centred cell');
+  check(ownCssAlignment.querySelector('table.own-float').style.cssFloat === 'right'
+    && !ownCssAlignment.querySelector('table.own-float').classList.contains('civi-email-align-center'), 'floated table keeps its own alignment in a centred cell');
+  check(ownCssAlignment.querySelector('table.other-css').style.marginLeft === 'auto', 'unaligned neighbour takes the cell centring');
   window.presentationAttackExecuted = false;
   editor.setData('<p onclick="window.presentationAttackExecuted=true" ng-click="bad()">Safe</p><scr' + 'ipt>window.presentationAttackExecuted=true</scr' + 'ipt><iframe srcdoc="bad"></iframe>');
   const clean = parse(editor.getData());
