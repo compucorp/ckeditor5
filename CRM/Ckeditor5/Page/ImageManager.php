@@ -244,6 +244,16 @@ class CRM_Ckeditor5_Page_ImageManager extends CRM_Core_Page {
       ]
     ];
 
+    // Reuse the CMS session cookie parameters for elFinder's session.
+    // By default elFinder restarts the PHP session with its own cookie
+    // parameters (no domain, lifetime 0), so PHP sends the CMS session cookie
+    // again without the CMS domain. The browser then keeps two cookies with
+    // the same name, and the stale one can be sent first after the next
+    // login, which makes the user look logged out.
+    $opts['session'] = new elFinderSession([
+      'cookieParams' => session_get_cookie_params(),
+    ]);
+
     // run elFinder
     $connector = new class(new elFinder($opts)) extends elFinderConnector {
 
