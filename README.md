@@ -374,8 +374,14 @@ shared CKEditor version.
 ## A word about builds
 
 The extension ships one shared, self-hosted CKEditor 5 build under
-`js/ckeditor5/ckeditor-classic-build` (`ckeditor5` `49.0.1`). Generated
-JavaScript and translations are tracked in this repository.
+`js/dist/ckeditor5` (`ckeditor5` `49.2.0`). Generated JavaScript and
+translations are tracked in this repository. The build project is kept outside
+the public asset tree under `tools/ckeditor5-build`.
+
+The upstream elFinder distribution is kept intact under `vendor/elfinder`.
+CiviCRM-specific connector configuration remains under `CRM/Ckeditor5`, and
+presentation overrides remain under `css`, so upstream security updates can be
+reviewed independently from the integration code.
 
 The canonical editor identifier is `CKEditor5`. The historical
 `CKEditor5-elfinder` and `CKEditor5-base64` identifiers remain runtime
@@ -387,7 +393,7 @@ elFinder's own assets are loaded only when the editor may use elFinder.
 To rebuild the shared bundle, run:
 
 ```bash
-cd js/ckeditor5/ckeditor-classic-build
+cd tools/ckeditor5-build
 npm ci
 npm run build
 ```

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.3 - 2026-12-04
+
+### Dependencies and build
+
+- Update the bundled CKEditor runtime from 49.0.1 to 49.2.0.
+- Update webpack to 5.113.0, webpack-cli to 7.3.1, ts-loader to 9.6.2,
+  and TypeScript to 6.0.3.
+- Move the CKEditor build project out of the public JavaScript tree and publish
+  generated runtime assets under `js/dist/ckeditor5`.
+- Move the intact upstream elFinder distribution out of the public JavaScript
+  source tree into `vendor/elfinder`, separate from CiviCRM integration code.
+- Keep CKEditor 49.2's new automatic emoticon replacements disabled by
+  default so existing text and email content is not changed while typing.
+
 ## 1.9.2 - 2026-11-03
 
 ### Editor lifecycle

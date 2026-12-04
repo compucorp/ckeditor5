@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const source = fs.readFileSync(`${__dirname}/../js/ckeditor5/ckeditor-classic-build/src/ckeditor.ts`, 'utf8');
+const source = fs.readFileSync(`${__dirname}/../tools/ckeditor5-build/src/ckeditor.ts`, 'utf8');
 const builtinMatch = source.match(/builtinPlugins\s*=\s*\[([\s\S]*?)\n\s*\];/);
 
 test('selected GPL-compatible plugins are active in the shared editor build', () => {
@@ -33,7 +33,7 @@ test('FullPage and ImageInsert remain available without becoming default plugins
 });
 
 test('the self-hosted emoji database is valid and populated', () => {
-  const definitions = JSON.parse(fs.readFileSync(`${__dirname}/../js/ckeditor5/emoji/16/en.json`, 'utf8'));
+  const definitions = JSON.parse(fs.readFileSync(`${__dirname}/../js/dist/ckeditor5/emoji/en.json`, 'utf8'));
   assert.ok(definitions.length > 1000);
   assert.equal(typeof definitions[0].emoji, 'string');
   assert.ok(Array.isArray(definitions[0].shortcodes));

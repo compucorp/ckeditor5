@@ -1,0 +1,24 @@
+{
+  "name": "ckeditor5-civicrm-classic-build",
+  "description": "Shared CKEditor 5 build for CiviCRM elFinder and Base64 modes.",
+  "version": "0.0.1",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "main": "../../js/dist/ckeditor5/ckeditor.js",
+  "types": "../../js/dist/ckeditor5/ckeditor.d.ts",
+  "dependencies": {
+    "ckeditor5": "49.2.0"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.2",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.6.2",
+    "typescript": "^6.0.3",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
+  },
+  "scripts": {
+    "build": "webpack --mode production && node scripts/copy-translations.mjs",
+    "postbuild": "tsc --declaration --declarationDir ../../js/dist/ckeditor5 --stripInternal --emitDeclarationOnly"
+  }
+}

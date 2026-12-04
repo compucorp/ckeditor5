@@ -10,19 +10,19 @@ Before the 2026 modernization, the extension actually shipped CKEditor 5
 41.0.0 and elFinder 2.1.53. The CKEditor 27.1.0 URL formerly present in build
 metadata did not identify the committed runtime.
 
-The extension now ships CKEditor 5 49.0.1 and elFinder 2.1.70. The shared
+The extension now ships CKEditor 5 49.2.0 and elFinder 2.1.70. The shared
 CKEditor build lockfile passed `npm audit` with zero known vulnerabilities on
-2026-10-27.
+2026-12-04.
 
 ## CKEditor 5
 
 | Advisory | Affected old runtime | Applicability | Current status |
 | --- | --- | --- | --- |
-| [CVE-2024-45613 / GHSA-rgg8-g5x8-wr9v](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-rgg8-g5x8-wr9v) | Yes: 41.0.0 is in the affected 40.0.0–43.1.0 range. | Conditional XSS requiring Block Toolbar plus HTML Embed or unsafe General HTML Support. The bundled build did not include Block Toolbar. | Fixed in 48.5.1 and later; this release ships 49.0.1. |
-| [CVE-2026-28343 / GHSA-jrqm-vmqc-gm93](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-jrqm-vmqc-gm93) | Yes: versions before 47.6.0 are affected. | Conditional XSS when General HTML Support is configured to accept unsafe markup. The plugin was bundled, but this extension did not ship a permissive `htmlSupport.allow` configuration; a site-supplied custom configuration could have changed that. | Fixed in 48.5.1 and later; this release ships 49.0.1. |
-| [GHSA-v6mg-96c6-gmpq](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-v6mg-96c6-gmpq) | Yes: 41.0.0 predates the fix. | Conditional XSS requiring General HTML Support configured to allow object elements. The extension does not allow object elements in its built-in rulesets. | Fixed in 48.5.1 and later; this release ships 49.0.1. |
+| [CVE-2024-45613 / GHSA-rgg8-g5x8-wr9v](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-rgg8-g5x8-wr9v) | Yes: 41.0.0 is in the affected 40.0.0–43.1.0 range. | Conditional XSS requiring Block Toolbar plus HTML Embed or unsafe General HTML Support. The bundled build did not include Block Toolbar. | Fixed in 48.5.1 and later; the extension ships 49.2.0. |
+| [CVE-2026-28343 / GHSA-jrqm-vmqc-gm93](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-jrqm-vmqc-gm93) | Yes: versions before 47.6.0 are affected. | Conditional XSS when General HTML Support is configured to accept unsafe markup. The plugin was bundled, but this extension did not ship a permissive `htmlSupport.allow` configuration; a site-supplied custom configuration could have changed that. | Fixed in 48.5.1 and later; the extension ships 49.2.0. |
+| [GHSA-v6mg-96c6-gmpq](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-v6mg-96c6-gmpq) | Yes: 41.0.0 predates the fix. | Conditional XSS requiring General HTML Support configured to allow object elements. The extension does not allow object elements in its built-in rulesets. | Fixed in 48.5.1 and later; the extension ships 49.2.0. |
 
-CKEditor 5 49.0.1 also fixes three advisories that do not affect this extension:
+CKEditor 5 49.2.0 also includes fixes for three advisories that do not affect this extension:
 
 - [GHSA-2x29-fwvw-5g7x](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-2x29-fwvw-5g7x) requires the premium Track Changes plugin, which is not bundled.
 - [GHSA-xh7q-269v-94j2](https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-xh7q-269v-94j2) affects the premium Track Changes final-content preview, which is not bundled.

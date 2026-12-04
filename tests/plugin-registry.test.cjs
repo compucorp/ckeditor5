@@ -27,8 +27,8 @@ function runtime(settings = {}, onLoadScript = () => {}, options = {}) {
   }};
   const window = {
     ClassicEditor: options.classicEditor === false ? undefined : ClassicEditor,
-    CKEDITOR_VERSION: '49.0.1',
-    CKEDITOR: {version: '49.0.1'},
+    CKEDITOR_VERSION: '49.2.0',
+    CKEDITOR: {version: '49.2.0'},
     location: {href: 'https://example.test/civicrm', origin: 'https://example.test'},
     ...options.window
   };
@@ -85,8 +85,8 @@ test('registered plugins are added to each editor configuration once', () => {
   const {CRM} = runtime();
   class ExternalPlugin {}
   Object.defineProperty(ExternalPlugin, 'pluginName', {value: 'ExternalPlugin'});
-  CRM.ckeditor5.registerPlugin('ExternalPlugin', ExternalPlugin, {ckeditorVersion: '49.0.1'});
-  CRM.ckeditor5.registerPlugin('ExternalPlugin', ExternalPlugin, {ckeditorVersion: '49.0.1'});
+  CRM.ckeditor5.registerPlugin('ExternalPlugin', ExternalPlugin, {ckeditorVersion: '49.2.0'});
+  CRM.ckeditor5.registerPlugin('ExternalPlugin', ExternalPlugin, {ckeditorVersion: '49.2.0'});
   const config = CRM.wysiwyg.getConfig({preset: 'default'}, false);
   assert.equal(config.extraPlugins.filter(plugin => plugin === ExternalPlugin).length, 1);
   assert.equal(CRM.ckeditor5.getRegisteredPlugins().ExternalPlugin, ExternalPlugin);
@@ -101,11 +101,11 @@ test('registration rejects incompatible and ambiguous plugins', () => {
   );
   assert.throws(
     () => CRM.ckeditor5.registerPlugin('Plugin', Plugin, {ckeditorVersion: '48.0.0'}),
-    /targets 48\.0\.0; the shared runtime is 49\.0\.1/
+    /targets 48\.0\.0; the shared runtime is 49\.2\.0/
   );
-  CRM.ckeditor5.registerPlugin('Plugin', Plugin, {ckeditorVersion: '49.0.1'});
+  CRM.ckeditor5.registerPlugin('Plugin', Plugin, {ckeditorVersion: '49.2.0'});
   assert.throws(
-    () => CRM.ckeditor5.registerPlugin('Plugin', class OtherPlugin {}, {ckeditorVersion: '49.0.1'}),
+    () => CRM.ckeditor5.registerPlugin('Plugin', class OtherPlugin {}, {ckeditorVersion: '49.2.0'}),
     /already registered/
   );
 });
@@ -115,7 +115,7 @@ test('registration rejects a constructor with a conflicting pluginName', () => {
   class Plugin {}
   Object.defineProperty(Plugin, 'pluginName', {value: 'ActualName'});
   assert.throws(
-    () => CRM.ckeditor5.registerPlugin('ConfiguredName', Plugin, {ckeditorVersion: '49.0.1'}),
+    () => CRM.ckeditor5.registerPlugin('ConfiguredName', Plugin, {ckeditorVersion: '49.2.0'}),
     /plugin name mismatch/
   );
 });
@@ -134,7 +134,7 @@ test('local plugin assets load once before multiple editors initialize', async (
     loadedScripts.push(url);
     Plugin = class ExternalPlugin {};
     Object.defineProperty(Plugin, 'pluginName', {value: 'ExternalPlugin'});
-    runtimeCRM.ckeditor5.registerPlugin('ExternalPlugin', Plugin, {ckeditorVersion: '49.0.1'});
+    runtimeCRM.ckeditor5.registerPlugin('ExternalPlugin', Plugin, {ckeditorVersion: '49.2.0'});
   });
 
   CRM.wysiwyg._create({preset: 'default'});
@@ -211,7 +211,7 @@ test('core and extension plugin assets load together', async () => {
     const name = url.endsWith('/core.js') ? 'CorePlugin' : 'ExtensionPlugin';
     class Plugin {}
     Object.defineProperty(Plugin, 'pluginName', {value: name});
-    runtimeCRM.ckeditor5.registerPlugin(name, Plugin, {ckeditorVersion: '49.0.1'});
+    runtimeCRM.ckeditor5.registerPlugin(name, Plugin, {ckeditorVersion: '49.2.0'});
   });
 
   CRM.wysiwyg._create({preset: 'default'});

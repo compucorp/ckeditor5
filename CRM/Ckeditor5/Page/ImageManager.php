@@ -54,7 +54,7 @@ class CRM_Ckeditor5_Page_ImageManager extends CRM_Core_Page {
     // ===============================================
 
     // elFinder autoload
-    require CRM_Core_Resources::singleton()->getPath('ckeditor5', '/js/elFinder/php/autoload.php');
+    require CRM_Core_Resources::singleton()->getPath('ckeditor5', '/vendor/elfinder/php/autoload.php');
     // ===============================================
 
     // // Required for Dropbox network mount

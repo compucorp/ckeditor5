@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "types": [],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "noImplicitAny": true,
+    "noImplicitOverride": true,
+    "strict": true,
+    "module": "es6",
+    "target": "es2023",
+    "sourceMap": true,
+    "allowJs": true,
+    "moduleResolution": "bundler",
+    "rootDir": "./src",
+    "skipLibCheck": true
+  },
+  "include": [
+    "./src"
+  ]
+}
