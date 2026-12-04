@@ -3,10 +3,12 @@
  */
 
 import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const sourceDirectory = resolve( 'node_modules/ckeditor5/dist/translations' );
-const targetDirectory = resolve( 'build/translations' );
+const projectDirectory = resolve( dirname( fileURLToPath( import.meta.url ) ), '..' );
+const sourceDirectory = resolve( projectDirectory, 'node_modules/ckeditor5/dist/translations' );
+const targetDirectory = resolve( projectDirectory, '..', '..', 'js', 'dist', 'ckeditor5', 'translations' );
 
 rmSync( targetDirectory, { recursive: true, force: true } );
 mkdirSync( targetDirectory, { recursive: true } );

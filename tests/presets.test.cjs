@@ -273,8 +273,8 @@ test('companion extensions can enable inactive plugins from the shared bundle pe
 });
 
 test('emoji definitions use the self-hosted asset configured by CiviCRM', () => {
-  const config = harness({CKEditor5EmojiDefinitions: '/civicrm/ext/ckeditor5/js/ckeditor5/emoji/16/en.json'})().config;
-  assert.equal(config.emoji.definitionsUrl, 'https://example.test/civicrm/ext/ckeditor5/js/ckeditor5/emoji/16/en.json');
+  const config = harness({CKEditor5EmojiDefinitions: '/civicrm/ext/ckeditor5/js/dist/ckeditor5/emoji/en.json'})().config;
+  assert.equal(config.emoji.definitionsUrl, 'https://example.test/civicrm/ext/ckeditor5/js/dist/ckeditor5/emoji/en.json');
 });
 
 test('the Markdown preset stores Markdown and disables file handling', () => {

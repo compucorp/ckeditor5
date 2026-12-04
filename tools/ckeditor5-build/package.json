@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "license": "GPL-2.0-or-later",
   "private": true,
-  "main": "./build/ckeditor.js",
-  "types": "./build/ckeditor.d.ts",
+  "main": "../../js/dist/ckeditor5/ckeditor.js",
+  "types": "../../js/dist/ckeditor5/ckeditor.d.ts",
   "dependencies": {
     "ckeditor5": "49.2.0"
   },
@@ -18,7 +18,7 @@
     "webpack-cli": "^7.3.1"
   },
   "scripts": {
-    "build": "webpack --mode production && node ../copy-translations.mjs",
-    "postbuild": "tsc --declaration --declarationDir build --stripInternal --emitDeclarationOnly"
+    "build": "webpack --mode production && node scripts/copy-translations.mjs",
+    "postbuild": "tsc --declaration --declarationDir ../../js/dist/ckeditor5 --stripInternal --emitDeclarationOnly"
   }
 }

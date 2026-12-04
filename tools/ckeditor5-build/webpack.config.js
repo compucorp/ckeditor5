@@ -13,7 +13,7 @@ module.exports = {
 	entry: path.resolve( __dirname, 'src', 'ckeditor.ts' ),
 	output: {
 		library: 'ClassicEditor',
-		path: path.resolve( __dirname, 'build' ),
+		path: path.resolve( __dirname, '..', '..', 'js', 'dist', 'ckeditor5' ),
 		filename: 'ckeditor.js',
 		libraryTarget: 'umd',
 		libraryExport: 'default',

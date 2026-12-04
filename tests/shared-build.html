@@ -11,7 +11,7 @@
 <h2>Opt-in bundled plugins</h2><div id="opt-in"><p>Optional plugins</p></div>
 <h2>Markdown</h2><div id="markdown" data-preset="markdown">## Markdown mode</div>
 <pre id="result">Running</pre>
-<script src="../js/ckeditor5/ckeditor-classic-build/build/ckeditor.js"></script>
+<script src="../js/dist/ckeditor5/ckeditor.js"></script>
 <script>
 // Only the configuration helper is exercised; this is not a CiviCRM runtime.
 const $ = item => ({attr: name => item.getAttribute(name), trigger() {}});
@@ -20,7 +20,7 @@ $.isPlainObject = value => value !== null && typeof value === 'object'
   && Object.getPrototypeOf(value) === Object.prototype;
 window.CRM = {$, _: {}, wysiwyg: {}, config: {
   locale: 'en_US',
-  CKEditor5EmojiDefinitions: '../js/ckeditor5/emoji/16/en.json'
+  CKEditor5EmojiDefinitions: '../js/dist/ckeditor5/emoji/en.json'
 },
 ts: () => value => value,
 url: path => path,

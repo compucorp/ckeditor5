@@ -139,6 +139,9 @@ check($items[0]['config']['CKEditor5UploadMode'] === 'elfinder', 'The canonical 
 check($items[0]['config']['CKEditor5CanUploadFiles'] === TRUE, 'The canonical editor must expose direct upload permission.');
 check($items[0]['config']['CKEditor5CanBrowseFiles'] === TRUE, 'The canonical editor must expose file browser permission.');
 check($items[0]['config']['ELFinderLocation'] !== NULL, 'The canonical editor must receive the elFinder runtime when permitted.');
+check($items[0]['config']['CKEditor5Location'] === '/ext/ckeditor5/js/dist/ckeditor5/ckeditor.js', 'The canonical editor must load the generated runtime from the public distribution directory.');
+check($items[0]['config']['CKEditor5Language'] === '/ext/ckeditor5/js/dist/ckeditor5/translations/fr.js', 'The canonical editor must load translations from the public distribution directory.');
+check($items[0]['config']['CKEditor5EmojiDefinitions'] === '/ext/ckeditor5/js/dist/ckeditor5/emoji/en.json', 'The canonical editor must load emoji definitions from the public distribution directory.');
 check($items[0]['config']['CKEditor5Stylesheets'] === ['/ext/ckeditor5/css/ckeditor.css'], 'The canonical editor must expose integration styles to late initializers.');
 check(count($items[0]['config']['ELFinderStylesheets']) === 3, 'The canonical editor must expose elFinder styles when permitted.');
 check(str_contains($items[0]['config']['ELFinderStylesheets'][2], 'css/elfinder-light.css'), 'The CiviCRM light theme must load after the upstream elFinder styles.');
