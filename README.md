@@ -91,6 +91,18 @@ customizable from the preset administration page.
 
 ### Presentation and template styles
 
+By default, the extension loads CKEditor's official content stylesheet and its
+CiviCRM integration stylesheet on every CiviCRM page through the native CiviCRM
+asset loader. This keeps supported image alignment, resizing, tables and other
+presentation rules available when saved content is rendered outside the editor.
+CKEditor's official rules remain scoped to `.ck-content`, so rendering contexts
+should use that class to receive the complete upstream styling. The integration
+stylesheet also contains the unscoped compatibility rules required by existing
+CiviCRM output, including saved image alignment. Administrators can disable
+global loading from the preset administration page when the active CMS theme
+supplies equivalent styles or causes a conflict. The option does not inline CSS
+into email or PDF output.
+
 The default configuration preserves classes, selected presentation attributes
 and common inline CSS on supported text, image and table elements. It accepts
 existing font families and sizes even when they are not in the toolbar choices.

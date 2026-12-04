@@ -30,6 +30,7 @@ class CRM_Ckeditor5_Form_Presets extends CRM_Core_Form {
   }
 
   public function buildQuickForm() {
+    $this->add('checkbox', 'load_content_styles', E::ts('Load CKEditor 5 presentation styles on every CiviCRM page'));
     foreach (['toolbar' => 'Use a custom toolbar for this preset', 'find_replace' => 'Use custom find and replace settings', 'fullscreen' => 'Use custom fullscreen settings', 'table_layout' => 'Use custom table settings', 'html_ruleset' => 'Use custom HTML preservation rules', 'upload_mode' => 'Use a custom image mode', 'qa' => 'Use custom HTML QA settings', 'fonts' => 'Use custom font families', 'headings' => 'Use custom headings', 'sizes' => 'Use custom font sizes', 'palette' => 'Use custom colors', 'styles' => 'Use custom named styles'] as $key => $label) {
       $this->add('checkbox', 'custom_' . $key, E::ts($label));
     }
@@ -121,6 +122,7 @@ class CRM_Ckeditor5_Form_Presets extends CRM_Core_Form {
     $all = Civi::settings()->get('ckeditor5_presets') ?: [];
     $config = $all[$this->get('preset')] ?? [];
     return [
+      'load_content_styles' => (bool) Civi::settings()->get('ckeditor5_load_content_styles'),
       'custom_fonts' => isset($config['fontFamily']),
       'custom_headings' => isset($config['heading']),
       'fonts' => implode("\n", $config['fontFamily']['options'] ?? ['default', 'Arial, Helvetica, sans-serif', 'Georgia, serif']),
@@ -161,7 +163,9 @@ class CRM_Ckeditor5_Form_Presets extends CRM_Core_Form {
   }
 
   public function postProcess() {
-    $config = CRM_Ckeditor5_Presets::parse($this->exportValues());
+    $values = $this->exportValues();
+    Civi::settings()->set('ckeditor5_load_content_styles', !empty($values['load_content_styles']));
+    $config = CRM_Ckeditor5_Presets::parse($values);
     $all = Civi::settings()->get('ckeditor5_presets') ?: [];
     $preset = $this->get('preset');
     if ($config) {
