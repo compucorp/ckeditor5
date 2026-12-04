@@ -100,8 +100,16 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
     return;
   }
 
+  $resources = CRM_Core_Resources::singleton();
+  $contentStylesheet = $resources->getUrl('ckeditor5', 'js/dist/ckeditor5/ckeditor5-content.css', TRUE);
+  $integrationStylesheet = $resources->getUrl('ckeditor5', 'css/ckeditor.css', TRUE);
+  $loadContentStyles = (bool) Civi::settings()->get('ckeditor5_load_content_styles');
   $editorId = Civi::settings()->get('editor_id');
   if (!CRM_Ckeditor5_EditorRegistration::supports($editorId)) {
+    if ($loadContentStyles) {
+      $items[] = $contentStylesheet;
+      $items[] = $integrationStylesheet;
+    }
     return;
   }
 
@@ -115,7 +123,6 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
   $canBrowse = $canAccessCivi && CRM_Core_Permission::check('access uploaded files');
   $canUseElFinder = $canBrowse && $legacyUploadMode !== 'base64';
   $uploadMode = $canUpload ? ($legacyUploadMode ?: 'elfinder') : 'none';
-  $resources = CRM_Core_Resources::singleton();
 
   $items[] = ['config' => [
     'CKEditor5AdminPresets' => (object) $presets,
@@ -130,7 +137,8 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
     'CKEditor5EmojiDefinitions' => $resources->getUrl('ckeditor5', 'js/dist/ckeditor5/emoji/en.json', TRUE),
     'ELFinderLocation' => $canUseElFinder ? $resources->getUrl('ckeditor5', 'vendor/elfinder/js/elfinder.min.js', TRUE) : NULL,
     'CKEditor5Stylesheets' => [
-      $resources->getUrl('ckeditor5', 'css/ckeditor.css', TRUE),
+      $contentStylesheet,
+      $integrationStylesheet,
     ],
     'ELFinderStylesheets' => $canUseElFinder ? [
       $resources->getUrl('ckeditor5', 'vendor/elfinder/css/elfinder.min.css', TRUE),
@@ -147,6 +155,11 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
     $resources->addStyleUrl($resources->getUrl('ckeditor5', 'vendor/elfinder/css/theme.css', TRUE));
     $resources->addStyleUrl($resources->getUrl('ckeditor5', 'css/elfinder-light.css', TRUE));
   }
-  $resources->addStyleUrl($resources->getUrl('ckeditor5', 'css/ckeditor.css', TRUE));
+  if ($loadContentStyles) {
+    // coreResourceList strings ending in .css are included in CiviCRM's native
+    // page bundle, including pages which do not initialize an editor.
+    $items[] = $contentStylesheet;
+    $items[] = $integrationStylesheet;
+  }
 }
 

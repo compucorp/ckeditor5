@@ -13,6 +13,11 @@
     <div id="ck5-preview-editor"></div>
   </fieldset>
   <fieldset>
+    <legend>{ts}Rendered content{/ts}</legend>
+    {$form.load_content_styles.html} {$form.load_content_styles.label}
+    <p class="description">{ts}Enabled by default. This loads CKEditor's official content stylesheet and the CiviCRM integration stylesheet through the native asset loader on every CiviCRM page. Disable it if the active CMS theme supplies equivalent styles or causes a conflict. This does not inline styles into email or PDF output.{/ts}</p>
+  </fieldset>
+  <fieldset>
     <legend>{ts}Toolbar{/ts}</legend>
     {$form.custom_toolbar.html} {$form.custom_toolbar.label}
     <div class="ck5-section" data-control="custom_toolbar">

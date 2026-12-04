@@ -38,3 +38,13 @@ test('the self-hosted emoji database is valid and populated', () => {
   assert.equal(typeof definitions[0].emoji, 'string');
   assert.ok(Array.isArray(definitions[0].shortcodes));
 });
+
+test('the official CKEditor content stylesheet is distributed with the runtime', () => {
+  const contentStyles = fs.readFileSync(`${__dirname}/../js/dist/ckeditor5/ckeditor5-content.css`, 'utf8');
+  assert.match(contentStyles, /\.ck-content img\.image_resized/);
+  assert.match(contentStyles, /image-style-align-left/);
+  assert.match(contentStyles, /\.ck-content \.todo-list/);
+  assert.match(contentStyles, /\.ck-content \.media/);
+  assert.match(contentStyles, /\.ck-content \.page-break/);
+  assert.match(contentStyles, /figure\.table/);
+});
