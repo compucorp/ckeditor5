@@ -128,13 +128,13 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
     'wysisygScriptLocation' => $resources->getUrl('ckeditor5', 'js/wysiwyg/crm.ckeditor5.js', TRUE),
     'CKEditor5Location' => $resources->getUrl('ckeditor5', 'js/dist/ckeditor5/ckeditor.js', TRUE),
     'CKEditor5EmojiDefinitions' => $resources->getUrl('ckeditor5', 'js/dist/ckeditor5/emoji/en.json', TRUE),
-    'ELFinderLocation' => $canUseElFinder ? $resources->getUrl('ckeditor5', 'js/elFinder/js/elfinder.min.js', TRUE) : NULL,
+    'ELFinderLocation' => $canUseElFinder ? $resources->getUrl('ckeditor5', 'vendor/elfinder/js/elfinder.min.js', TRUE) : NULL,
     'CKEditor5Stylesheets' => [
       $resources->getUrl('ckeditor5', 'css/ckeditor.css', TRUE),
     ],
     'ELFinderStylesheets' => $canUseElFinder ? [
-      $resources->getUrl('ckeditor5', 'js/elFinder/css/elfinder.min.css', TRUE),
-      $resources->getUrl('ckeditor5', 'js/elFinder/css/theme.css', TRUE),
+      $resources->getUrl('ckeditor5', 'vendor/elfinder/css/elfinder.min.css', TRUE),
+      $resources->getUrl('ckeditor5', 'vendor/elfinder/css/theme.css', TRUE),
       $resources->getUrl('ckeditor5', 'css/elfinder-light.css', TRUE),
     ] : [],
     'CKEditor5UploadMode' => $uploadMode,
@@ -143,8 +143,8 @@ function ckeditor5_civicrm_coreResourceList(&$items, $region) {
   ]];
 
   if ($canUseElFinder) {
-    $resources->addStyleUrl($resources->getUrl('ckeditor5', 'js/elFinder/css/elfinder.min.css', TRUE));
-    $resources->addStyleUrl($resources->getUrl('ckeditor5', 'js/elFinder/css/theme.css', TRUE));
+    $resources->addStyleUrl($resources->getUrl('ckeditor5', 'vendor/elfinder/css/elfinder.min.css', TRUE));
+    $resources->addStyleUrl($resources->getUrl('ckeditor5', 'vendor/elfinder/css/theme.css', TRUE));
     $resources->addStyleUrl($resources->getUrl('ckeditor5', 'css/elfinder-light.css', TRUE));
   }
   $resources->addStyleUrl($resources->getUrl('ckeditor5', 'css/ckeditor.css', TRUE));

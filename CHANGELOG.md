@@ -9,6 +9,8 @@
   and TypeScript to 6.0.3.
 - Move the CKEditor build project out of the public JavaScript tree and publish
   generated runtime assets under `js/dist/ckeditor5`.
+- Move the intact upstream elFinder distribution out of the public JavaScript
+  source tree into `vendor/elfinder`, separate from CiviCRM integration code.
 - Keep CKEditor 49.2's new automatic emoticon replacements disabled by
   default so existing text and email content is not changed while typing.
 
