@@ -251,3 +251,17 @@ html body .ck-content .table:has(> table.civi-email-align-right) {
 .ck5-html-qa__copy {
   margin-top: 0.5rem;
 }
+
+/* Show links in the editor in a link colour. In dark mode the page's own link
+ * colour is too pale to read on the editor's white background. Only an a with
+ * an href is a link: one without, such as an old <a name="top"> around a
+ * heading, stays plain text. Text inside a link inherits the link's colour, so
+ * a button link with its own text colour keeps it. */
+html body .ck.ck-editor__main a[href] {
+  color: #0071bd;
+  text-decoration: underline;
+}
+
+html body .ck.ck-editor__main a[href] * {
+  color: inherit;
+}
