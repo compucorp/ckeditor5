@@ -47,6 +47,10 @@ function ckeditor5_civicrm_permission(array &$permissions): void {
  * Implements hook_civicrm_buildForm().
  */
 function ckeditor5_civicrm_buildForm($formName, &$form) {
+  if ($formName === 'CRM_Badge_Form_Layout') {
+    _ckeditor5_addBadgeImagePicker();
+    return;
+  }
   if ($formName !== 'CRM_Admin_Form_Preferences_Display') {
     return;
   }
@@ -64,6 +68,28 @@ function ckeditor5_civicrm_buildForm($formName, &$form) {
   CRM_Core_Region::instance('form-bottom')->add([
     'template' => 'CRM/Admin/Form/Preferences/Ckeditor5.tpl',
   ]);
+}
+
+/**
+ * Lets staff choose the images of an event badge layout in the file manager.
+ *
+ * CiviCRM's own picker needs the CKEditor 4 extension.
+ */
+function _ckeditor5_addBadgeImagePicker(): void {
+  if (!CRM_Core_Permission::check(['access CiviCRM', 'access uploaded files'])) {
+    return;
+  }
+  $resources = CRM_Core_Resources::singleton();
+  // After templates/CRM/Badge/Form/Layout.js, which it changes.
+  $resources->addScriptFile('ckeditor5', 'js/badge-image.js', 10, 'html-header');
+  $resources->addVars('ckeditor5BadgeImage', [
+    'title' => E::ts('Choose an image'),
+    'url' => CRM_Utils_System::url('civicrm/ckeditor5/image-manager', NULL, FALSE, NULL, FALSE),
+    'script' => $resources->getUrl('ckeditor5', 'vendor/elfinder/js/elfinder.min.js', TRUE),
+  ]);
+  foreach (['vendor/elfinder/css/elfinder.min.css', 'vendor/elfinder/css/theme.css', 'css/elfinder-light.css'] as $file) {
+    $resources->addStyleUrl($resources->getUrl('ckeditor5', $file, TRUE));
+  }
 }
 
 /**
