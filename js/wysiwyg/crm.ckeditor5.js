@@ -883,6 +883,11 @@
         writer.setAttribute('border', '0', viewImage);
         writer.setStyle('max-width', '100%', viewImage);
         writer.setStyle('height', 'auto', viewImage);
+        // CKEditor keeps left, right and side only as a class, which emails and PDFs have no styles for.
+        const float = {alignLeft: 'left', alignRight: 'right', side: 'right'}[image.getAttribute('imageStyle')];
+        if (float && !hasCaption(image)) {
+          writer.setStyle('float', float, viewImage);
+        }
 
         const naturalWidth = Number(image.getAttribute('width'));
         const naturalHeight = Number(image.getAttribute('height'));
