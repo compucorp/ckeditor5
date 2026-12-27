@@ -164,3 +164,8 @@
   border: 2px solid var(--ck5-fm-surface);
   box-shadow: none;
 }
+
+/* Themes can raise jQuery UI overlays, which would cover the dialogs of the file manager. */
+.elfinder .ui-widget-overlay.ui-front.elfinder-overlay {
+  z-index: 100;
+}

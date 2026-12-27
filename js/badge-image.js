@@ -49,6 +49,8 @@ CRM.$(function($) {
       $('<div/>').dialogelfinder({
         title: options.title,
         url: options.url,
+        // CiviCRM refuses an upload without this header.
+        customHeaders: {'X-Requested-With': 'XMLHttpRequest'},
         cssAutoLoad: false,
         useBrowserHistory: false,
         width: '80%',

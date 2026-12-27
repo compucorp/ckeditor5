@@ -87,8 +87,9 @@ function _ckeditor5_addBadgeImagePicker(): void {
     'url' => CRM_Utils_System::url('civicrm/ckeditor5/image-manager', NULL, FALSE, NULL, FALSE),
     'script' => $resources->getUrl('ckeditor5', 'vendor/elfinder/js/elfinder.min.js', TRUE),
   ]);
-  foreach (['vendor/elfinder/css/elfinder.min.css', 'vendor/elfinder/css/theme.css', 'css/elfinder-light.css'] as $file) {
-    $resources->addStyleUrl($resources->getUrl('ckeditor5', $file, TRUE));
+  // Each one changes the one before it.
+  foreach (['vendor/elfinder/css/elfinder.min.css', 'vendor/elfinder/css/theme.css', 'css/elfinder-light.css'] as $weight => $file) {
+    $resources->addStyleUrl($resources->getUrl('ckeditor5', $file, TRUE), $weight);
   }
 }
 
