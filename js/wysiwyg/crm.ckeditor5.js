@@ -404,7 +404,7 @@
     const allow = [
       {name: elements, classes: true, styles: styles, attributes: ['id', 'lang', 'dir', 'title', ' aria-label', 'role'].map(a => a.trim())},
       {name: /^(table|thead|tbody|tfoot|tr|td|th|colgroup|col)$/, attributes: [
-        'width', 'height', 'align', 'valign', 'bgcolor', 'border',
+        'width', 'height', 'align', 'valign', 'bgcolor', 'border', 'bordercolor', 'rules', 'frame',
         'cellpadding', 'cellspacing', 'colspan', 'rowspan', 'scope', 'role'
       ]},
       {name: /^(table|td|th)$/, attributes: {background: /^https?:\/\//i}},

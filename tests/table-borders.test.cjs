@@ -111,3 +111,12 @@ test('a table without a border attribute gets none', () => {
   const {listeners} = borderConversion();
   assert.deepEqual(upcast(listeners, undefined), {takenFirst: [], attributes: {}});
 });
+
+for (const preset of [undefined, 'civimail']) {
+  test(`the attributes that draw or colour the lines of a table are kept (${preset || 'default'})`, () => {
+    const rules = getConfig(preset).htmlSupport.allow.filter(rule => rule.name.test && rule.name.test('table'));
+    for (const attribute of ['rules', 'frame', 'bordercolor']) {
+      assert.ok(rules.some(rule => Array.isArray(rule.attributes) && rule.attributes.includes(attribute)), attribute);
+    }
+  });
+}
