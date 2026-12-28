@@ -964,6 +964,40 @@
     });
   }
 
+  // Keep the border attribute of a table. CKEditor reads it as a border width
+  // without a style, which saves a table with border="1" without its lines.
+  function tableBorderAttribute(editor) {
+    const attribute = 'civiTableBorder';
+    const borders = new WeakMap();
+
+    this.init = function() {
+      editor.model.schema.extend('table', {allowAttributes: attribute});
+      editor.conversion.for('upcast').add(function(dispatcher) {
+        // Take the attribute before CKEditor converts the table and its cells.
+        dispatcher.on('element:table', function(event, data, conversionApi) {
+          const border = data.viewItem.getAttribute('border');
+          if (border !== undefined && conversionApi.consumable.consume(data.viewItem, {attributes: ['border']})) {
+            borders.set(data.viewItem, border);
+          }
+        }, {priority: 'highest'});
+        dispatcher.on('element:table', function(event, data, conversionApi) {
+          const table = data.modelRange && data.modelRange.start.nodeAfter;
+          if (borders.has(data.viewItem) && table && table.is('element', 'table')) {
+            conversionApi.writer.setAttribute(attribute, borders.get(data.viewItem), table);
+          }
+        }, {priority: 'low'});
+      });
+      editor.conversion.for('dataDowncast').add(function(dispatcher) {
+        dispatcher.on(`attribute:${attribute}:table`, function(event, data, conversionApi) {
+          const viewTable = findViewElement(conversionApi.mapper.toViewElement(data.item), 'table');
+          if (viewTable && conversionApi.consumable.consume(data.item, event.name)) {
+            conversionApi.writer.setAttribute('border', data.attributeNewValue, viewTable);
+          }
+        });
+      });
+    };
+  }
+
   // Preserve the established palette while emitting email-safe hex values.
   const emailColorPalette = [
     { color: '#000000', label: 'Black' },
@@ -1278,6 +1312,7 @@
       extraPlugins: [
         preserveTemplateStyles,
         pageBreakOutput,
+        tableBorderAttribute,
         ...(emailSafePreset ? [emailImageOutput] : []),
         ...(htmlComment ? [htmlComment] : [])
       ],
@@ -1394,13 +1429,16 @@
           // for it, so a table set to Centre was saved at the left. A table
           // with no alignment is at the left in an email or a PDF, so make
           // that the default and let Centre be saved.
-          defaultProperties: {alignment: 'blockLeft'}
+          // CKEditor doesn't save a border equal to its default either, so
+          // the border has no default: 'none' would lose a border set to none.
+          defaultProperties: {alignment: 'blockLeft', borderStyle: '', borderWidth: '', borderColor: ''}
         },
         tableCellProperties: {
           colorGridColumns: 5,
           borderColors: emailColorPalette,
           backgroundColors: emailColorPalette,
-          colorPicker: { format: 'hex' }
+          colorPicker: { format: 'hex' },
+          defaultProperties: {borderStyle: '', borderWidth: '', borderColor: ''}
         },
         contentToolbar: [
           'tableColumn',
