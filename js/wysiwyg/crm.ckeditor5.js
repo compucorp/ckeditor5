@@ -551,6 +551,25 @@
       cell.insertBefore(inlineWrapper, child);
       inlineWrapper.appendChild(child);
     });
+    // CKEditor hands the align attribute of a cell on to everything in it: text
+    // without a paragraph is then saved in one, whose margins make the row
+    // taller, and a paragraph loses an alignment of its own. The cell has the
+    // same alignment as a style by now, so the attribute can go. It is still
+    // needed to keep a paragraph that is alone in the cell and the alignment
+    // of a block image. There the style wins if the two differ.
+    root.querySelectorAll('td[align], th[align]').forEach(function(cell) {
+      const alignment = cell.style.textAlign;
+      if (!alignment) return;
+      const child = cell.firstElementChild;
+      const loneParagraph = cell.children.length === 1 && child.tagName === 'P' && !child.style.textAlign;
+      const blockImage = Array.from(cell.querySelectorAll('img')).some(image => image.style.display === 'block');
+      if (!loneParagraph && !blockImage) {
+        cell.removeAttribute('align');
+      }
+      else if (cell.getAttribute('align').toLowerCase() !== alignment) {
+        cell.setAttribute('align', alignment);
+      }
+    });
   }
 
   // Take out the &nbsp; that CKEditor fills a cell marked by

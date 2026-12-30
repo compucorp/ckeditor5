@@ -323,6 +323,31 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   check(ownCssAlignment.querySelector('table.own-float').style.cssFloat === 'right'
     && !ownCssAlignment.querySelector('table.own-float').classList.contains('civi-email-align-center'), 'floated table keeps its own alignment in a centred cell');
   check(ownCssAlignment.querySelector('table.other-css').style.marginLeft === 'auto', 'unaligned neighbour takes the cell centring');
+  const alignedCell = (attributes, content) => {
+    editor.setData(`<table width="400"><tbody><tr><td ${attributes}>${content}</td></tr></tbody></table>`);
+    return parse(editor.getData()).querySelector('td');
+  };
+  ['center', 'right'].forEach(alignment => {
+    Object.entries({
+      text: 'Text',
+      'a link': '<a href="https://example.org/">Link</a>',
+      'a picture': '<img src="../images/enable.png" alt="Picture" width="20">',
+    }).forEach(([name, content]) => {
+      let cell = alignedCell(`align="${alignment}"`, content);
+      for (const stage of ['save', 'reload']) {
+        check(!cell.querySelector('p') && cell.style.textAlign === alignment, `${stage}: ${name} in a cell with align="${alignment}" gets no paragraph`);
+        editor.setData(editor.getData());
+        cell = parse(editor.getData()).querySelector('td');
+      }
+    });
+  });
+  check(alignedCell('align="center"', '<p>Text</p><p>More</p>').querySelectorAll('p').length === 2, 'paragraphs in an aligned cell are kept');
+  check(alignedCell('align="center"', '<p>Text</p>').querySelector('p'), 'a paragraph alone in an aligned cell is kept');
+  check(alignedCell('align="center"', '<p align="right">Text</p>').querySelector('p').style.textAlign === 'right', 'a paragraph in an aligned cell keeps its own alignment');
+  check(alignedCell('align="center" style="text-align:left"', 'Text').style.textAlign === 'left', 'text-align in the style of a cell wins over its align');
+  const bothAlignments = alignedCell('align="center" style="text-align:right"', '<p>Text</p><table class="inner"><tbody><tr><td>Inner</td></tr></tbody></table>');
+  check(bothAlignments.style.textAlign === 'right' && bothAlignments.querySelector('p').style.textAlign !== 'center', 'text-align in the style of a cell wins over its align beside a table');
+  check(bothAlignments.querySelector('table.inner').style.marginRight === 'auto', 'a table in that cell keeps the place that align gives it');
   window.presentationAttackExecuted = false;
   editor.setData('<p onclick="window.presentationAttackExecuted=true" ng-click="bad()">Safe</p><scr' + 'ipt>window.presentationAttackExecuted=true</scr' + 'ipt><iframe srcdoc="bad"></iframe>');
   const clean = parse(editor.getData());
