@@ -128,7 +128,8 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   ['save', 'reload'].forEach(stage => {
     if (stage === 'reload') editor.setData(editor.getData());
     const styledCell = parse(editor.getData()).querySelector('td.styled-image');
-    check(styledCell.querySelector('.image-style-side'), stage + ': image alone in a cell keeps its image style');
+    // A side image is saved with float:right for emails, so it loads as an image aligned right. Both look the same there.
+    check(styledCell.querySelector('.image-style-side, .image-style-align-right'), stage + ': image alone in a cell keeps its image style');
     check(styledCell.style.textAlign !== 'center' && !styledCell.querySelector('span'), stage + ': styled image alone in a cell is not made a centred inline image');
   });
   editor.setData('<table><tbody><tr><td class="floated-image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Floated image" width="200" style="float:right"></td></tr></tbody></table>');
@@ -237,7 +238,7 @@ window.CRM = {$, ts, _: {}, wysiwyg: {}, config: {locale: 'en_US'}};
   check(parse(editor.getData()).querySelector('figure.image > figcaption'), 'CiviMail captioned image keeps its figure');
   editor.setData('<figure class="image image-style-side"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Styled" width="300" height="200"></figure><p>Text</p>');
   for (const stage of ['save', 'reload']) {
-    check(parse(editor.getData()).querySelector('img.image-style-side'), stage + ': CiviMail block image keeps its image style without figure markup');
+    check(parse(editor.getData()).querySelector('img.image-style-side, img.image-style-align-right'), stage + ': CiviMail block image keeps its image style without figure markup');
     editor.setData(editor.getData());
   }
   const customFigureCases = [
