@@ -459,6 +459,10 @@ for (const preset of [undefined, 'civimail']) {
       assert.ok(styles.includes(style), style);
     }
   });
+
+  test(`a font in short form is kept (${preset || 'default'})`, () => {
+    assert.ok(harness()(preset).config.htmlSupport.allow[0].styles.includes('font'));
+  });
 }
 
 test('presentation policies remain replaceable and isolated per field', () => {

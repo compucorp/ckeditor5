@@ -383,7 +383,7 @@
     const styles = [
       'color', 'background-color', 'background', 'background-image',
       'background-position', 'background-repeat', 'background-size',
-      'font-family', 'font-size', 'font-weight', 'font-style', 'font-variant',
+      'font', 'font-family', 'font-size', 'font-weight', 'font-style', 'font-variant',
       'line-height', 'letter-spacing', 'word-spacing', 'text-align',
       'text-decoration', 'text-indent', 'text-transform', 'vertical-align',
       'white-space', 'word-break', 'word-wrap', 'overflow-wrap',
