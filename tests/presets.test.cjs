@@ -452,6 +452,15 @@ test('presentation policy preserves classes and selected styles without arbitrar
   }
 });
 
+for (const preset of [undefined, 'civimail']) {
+  test(`page breaks and the overflow of a box are kept (${preset || 'default'})`, () => {
+    const {styles} = harness()(preset).config.htmlSupport.allow[0];
+    for (const style of ['page-break-before', 'page-break-after', 'page-break-inside', 'overflow', 'overflow-x', 'overflow-y']) {
+      assert.ok(styles.includes(style), style);
+    }
+  });
+}
+
 test('presentation policies remain replaceable and isolated per field', () => {
   const create = harness({CKEditor5Presets: {
     civievent: {htmlSupport: {allow: []}, civiPreserveTemplateStyles: false}

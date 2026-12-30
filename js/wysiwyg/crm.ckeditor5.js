@@ -397,6 +397,8 @@
       'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
       'border-collapse', 'border-spacing', 'table-layout', 'box-sizing',
       'display', 'direction', 'float', 'clear', 'opacity', 'outline',
+      'overflow', 'overflow-x', 'overflow-y',
+      'page-break-before', 'page-break-after', 'page-break-inside',
       'list-style', 'list-style-type', 'list-style-position',
       'mso-padding-alt', 'mso-table-lspace', 'mso-table-rspace', 'mso-line-height-rule',
       '-webkit-text-size-adjust', '-ms-text-size-adjust'
